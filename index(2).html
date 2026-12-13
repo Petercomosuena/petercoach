@@ -1,0 +1,94 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#101112"><meta name=apple-mobile-web-app-capable content=yes><title>Peter Coach · Project 90</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:570px;background:#101112;color:#f8f8f5;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));--y:#ffda35;--g:#aaaeb5;color-scheme:dark}button,input,textarea{font:inherit;color:inherit;background:#26282b;border:none;border-radius:13px;min-height:44px;padding:9px;min-width:0}button,summary{cursor:pointer;touch-action:manipulation;font-weight:650}button:active{transform:scale(.97)}input,textarea{width:100%;margin:4px 0 10px;background:#121315;border:1px solid #393b3e}label,small,.sub{font-size:13px;color:var(--g)}h1,h2,p{margin:8px 0}h1{font-size:30px;letter-spacing:-1.3px;line-height:1.1}h2{font-size:19px;letter-spacing:-.4px;margin-top:22px}header,.row,.tabs,nav{display:flex;align-items:center;gap:7px;justify-content:space-between}.row>*{flex:1;min-width:0}header{font-weight:900;letter-spacing:-.6px;font-size:19px}em,.tag,.on{color:var(--y)}.tag{font:bold 11px/1.4 Arial;letter-spacing:1.5px;text-transform:uppercase}section,details,.panel{background:#1c1e20;padding:15px;border-radius:19px;margin:10px 0}summary{min-height:32px}details[open] summary{margin-bottom:10px}details p{font-size:15px;color:#d4d6db}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);background:#18191afa;border-top:1px solid #353638;width:min(100%,570px);padding:7px 12px calc(7px + env(safe-area-inset-bottom));z-index:5}nav button{background:none;flex:1;font-size:12px;color:#a6a9ae}svg{display:block;margin:0 auto 4px}button.primary,.active{background:var(--y);color:#141414}.primary{width:100%;font-weight:800}.week{gap:4px;margin:14px 0 20px}.week button{font-size:16px;padding:7px 0;background:#1c1e20}.week .active{color:#141414;background:var(--y)}.week small{display:block;color:inherit;font-size:11px;opacity:.8}.week .done{box-shadow:inset 0 -4px #59cc9a}.tabs{gap:3px;background:#202225;padding:4px;border-radius:16px;margin:15px 0 10px}.tabs button{flex:1;background:none;font-size:14px;padding:3px}.tabs .active{background:var(--y)}.hero{background:radial-gradient(ellipse at 115% 10%,#494123,transparent 65%),#202123;border:1px solid #343536}.clock{font-size:43px;letter-spacing:-2px;font-weight:750;font-variant-numeric:tabular-nums}.hero .row{margin-top:7px}.hero .reset{flex:0 0 50px;font-size:20px}.check{flex:0 0 44px;border:1px solid #48494a;border-radius:50%;color:var(--g)}.check.active{color:#131313}.item{margin:9px 0;padding:14px}.item details{padding:0;margin:10px 0 0}.item summary{font-size:14px;color:var(--g);padding:6px 0}.bar{height:5px;border-radius:4px;background:#414244;overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}.soft{color:#bfc2c8;font-size:14px}.line{padding:12px 0;border-bottom:1px solid #343638}.notice{color:#ffb488}#msg{position:fixed;top:15%;left:50%;transform:translateX(-50%);background:#fff;color:#161616;padding:12px 19px;border-radius:15px;z-index:10;width:max-content;max-width:90%}#msg:empty{display:none}b{overflow-wrap:anywhere}
+</style>
+<header><span><em>///</em> PETER COACH</span><button class=tag onclick="day(today())">Hoy</button></header><main id=app></main><nav id=nav></nav><div id=msg role=status></div>
+<script>
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),key='peter90-v1',today=()=>date(new Date),date=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),dt=s=>new Date(s+'T12:00:00'),add=(s,n)=>{let d=dt(s);d.setDate(d.getDate()+n);return date(d)},idx=s=>(dt(s).getDay()+6)%7,fmt=s=>dt(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),modes=[5,10,15,30];
+let db={},sel=today(),tab=0,toastId;
+function toast(t){$('msg').textContent=t;clearTimeout(toastId);toastId=setTimeout(()=>$('msg').textContent='',3200)}
+try{db=JSON.parse(localStorage.getItem(key))||{}}catch{toast('Almacenamiento no disponible')}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{toast('Sin guardado local. Exporta una copia.');return false}}
+const ex={
+p:['Press con mancuernas','8–12','3–4','60','Agarre cómodo, sin forzar la bajada. Si molesta, prueba flexiones en pared.'],
+r:['Remo con pecho apoyado','10–12','3–4','60','Banco inclinado, pecho apoyado y pies firmes. Si falta espacio, usa remo a una mano con apoyo.'],
+s:['Sentadilla al banco','10–15','3–4','45','Toca el banco sin dejarte caer. Acorta la bajada o quita el peso.'],
+h:['Peso muerto rumano','8–10','4','75','Cadera atrás y barra cerca de las piernas. Empieza ligero. Si molesta, haz la bisagra sin peso o déjala.'],
+g:['Puente de glúteos','12–15','3','45','Pausa arriba sin arquear la espalda. Reduce la altura si molesta.'],
+d:['Dead bug adaptado','6 por lado','3–4','30','Boca arriba, brazos junto al cuerpo. Baja un talón cada vez. Si molesta, deslízalo por el suelo.'],
+a:['Basculación de pelvis','10','','20','Tumbado, rodillas dobladas. Mueve la pelvis suavemente. Si molesta, camina.'],
+b:['Rotaciones de cadera','8 por lado','','20','Tumbado, rodillas dobladas, déjalas caer un poco a cada lado. Evita los pinchazos o camina.'],
+c:['Control escapular en pared','10','','20','Manos a una altura cómoda, codos extendidos. Separa y aproxima las escápulas. Sin apoyo si molesta.'],
+f:['Flexiones','6–12','3','60','Codos ligeramente hacia dentro. Usa el banco estable o la pared si cuesta.'],
+u:['Remo unilateral apoyado','8–12 por lado','3','45','Apoya una mano, evita girarte. Descansa tras ambos lados. Si se fatiga el apoyo, usa el banco inclinado con el pecho apoyado.'],
+k:['Curl con barra corta','10–15','3','45','Codos quietos, sin balanceo. Reduce la carga o usa una mancuerna ligera.'],
+q:['Sentadilla con mancuerna','10–12','3–4','60','Peso junto al pecho. Si molesta, haz sentadilla sin peso al banco.'],
+m:['Marcha con carga lateral','20 s por lado','','45','Una mancuerna a un lado, tronco estable. Cambia de mano. Si molesta, haz dead bug adaptado.'],
+t:['Elevación de talones','15–20','3','45','Apóyate en la pared y baja despacio. Reduce el recorrido o camina.'],
+w:['Paseo cómodo','5 min','','','Ritmo que permita conversar. Cuenta para tus pasos diarios.'],
+v:['Movilidad de cadera','2 min','','','Alterna basculaciones y rotaciones suaves tumbado. Si molesta, camina.'],
+z:['Movilidad escapular','1 min','','','Mueve suavemente los omóplatos sin elevar los brazos. Si molesta, descansa.'],
+o:['Respiración tranquila','2 min','','','Tumbado o sentado en una posición cómoda. Respira sin forzar.']};
+ex.j=[...ex.p];ex.j[1]='10–12';ex.j[2]='4';ex.l=[...ex.r];ex.l[2]='4';
+const plan=[
+['Torso y sentadilla','Banco y mancuernas','6','Marcha 30 s · 8 sentadillas sin peso · 8 flexiones en pared · 8 retracciones escapulares','prs',['110','221','222','333']],
+['Cadena posterior y abdomen','Barra y suelo','6','10 bisagras sin peso · 8 puentes · 30 s de marcha','hgd',['011','211','222','333']],
+['Movilidad y recuperación','Suelo y pared','3','Camina por casa a ritmo cómodo','abcw',['0101','1111','2221','2221']],
+['Torso y brazos','Banco, mancuernas y barra corta','6–7','8 flexiones en pared · 10 movimientos escapulares · 6 remos suaves por lado sin carga','fuk',['110','220','322','332']],
+['Piernas y estabilidad','Mancuerna, banco y suelo','6','8 sentadillas sin peso · 10 bisagras · 20 pasos en el sitio','qgm',['110','211','222','333']],
+['Fuerza complementaria','Banco y mancuernas','5–6','30 s de marcha · 8 flexiones en pared · 10 retracciones escapulares','jlt',['110','220','222','222']],
+['Recuperación activa','Sin material','2–3','','wvzo',['1000','1000','1111','1111']]];
+const phases=['Familiarización · 1–2 series por ejercicio, cargas ligeras y RIR 4.','Consolidación · Completa las series previstas si te recuperas bien.','Progresión · Añade alguna repetición con buena técnica.','Revisión · Comprueba energía, molestias y tiempo real antes de ajustar.'];
+function week(){return Math.floor((Date.parse(sel)-Date.parse('2026-12-14'))/604800000)}
+function day(s){if(!s)return;sel=s;go(0)}
+function go(n){tab=n;render();scrollTo(0,0)}
+function rec(){return db[sel]??={mode:15}}
+function set(k,v){rec()[k]=v;save()}
+function mode(n){set('mode',n);render()}
+function mark(k){set(k,!rec()[k]);render()}
+function field(k,title,ph='',num=false){return '<label>'+title+'<input '+(num?'inputmode="decimal"':'')+' placeholder="'+ph+'" value="'+esc(rec()[k])+'" oninput="set(\''+k+'\',this.value)"></label>'}
+function fold(t,b,open=''){return '<details '+open+'><summary>'+t+'</summary>'+b+'</details>'}
+function timer(){let r=rec();return (r.ms||0)+(r.start?Date.now()-r.start:0)}
+function tick(){if(!$('clock'))return;let s=Math.floor(timer()/1000);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('progress').style.width=Math.min(100,s/(rec().mode*.6))+'%';$('target').textContent=s>=rec().mode*60?'Tiempo cumplido':'Objetivo · '+rec().mode+' min'}
+function play(reset=false){let r=rec();if(reset&&!confirm('¿Poner el cronómetro a cero?'))return;r.ms=reset?0:timer();r.start=reset||r.start?0:Date.now();save();render()}
+setInterval(tick,500);
+function finish(){let r=rec();if(r.start){r.ms=timer();r.start=0}if(!r.time&&timer())r.time=String(Math.ceil(timer()/60000));r.done=true;let ok=save();go(2);if(ok)toast('Sesión registrada')}
+function section(t,b){return '<h2>'+t+'</h2><section>'+b+'</section>'}
+function render(){
+let i=idx(sel),[title,mat,eff,warm,list,sets]=plan[i],r=rec(),n=r.mode,h=modes.indexOf(n),start=add(sel,-i),phase=week(),html='';
+$('nav').innerHTML=['Sesión','Plan','Registro','Guía'].map((a,j)=>'<button class="'+(tab===j?'on':'')+'" onclick="go('+j+')"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+['M2 9v6M5 6v12M5 12h14M19 6v12M22 9v6','M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M8 15h2M14 15h2','M4 20v-6M11 20V4M18 20V9','M12 3a9 9 0 1 0 .01 0M12 11v6M12 7v.2'][j]+'"/></svg>'+a+'</button>').join('');
+let calendar='<div class="row week">'+Array.from('LMXJVSD',(l,j)=>{let s=add(start,j);return '<button class="'+(i===j?'active ':'')+(db[s]?.done?'done':'')+'" onclick="day(\''+s+'\')"><small>'+l+'</small>'+Number(s.slice(-2))+'</button>'}).join('')+'</div>';
+let days=Object.keys(db).filter(s=>db[s].done).sort().reverse();
+if(tab===0){
+html=calendar+'<div class=tag>'+fmt(sel)+(r.done?' · Registrada':'')+'</div><h1>'+title+'</h1><div class=soft>'+mat+' · Esfuerzo '+eff+'/10</div><div class=tabs>'+modes.map(m=>'<button class="'+(m===n?'active':'')+'" onclick="mode('+m+')">'+m+' min</button>').join('')+'</div><section class=hero><div class=tag id=target></div><div class=clock id=clock></div><div class=bar><i id=progress></i></div><div class=row><button class=primary onclick="play()">'+(r.start?'Ⅱ　Pausar':timer()?'▶　Continuar':'▶　Empezar')+'</button><button aria-label="Reiniciar" class=reset onclick="play(true)">↺</button></div></section>';
+if(phase>=0&&phase<4)html+='<p class=soft>Semana '+(phase+1)+' · '+phases[phase]+'</p>';
+if(warm&&!(i===2&&n===5))html+=fold('Preparación · '+(n===5?'45 s':'2 min'),'<p>'+(n===5?'20 s de marcha y 25 s de ensayo sin carga del primer ejercicio.':warm)+'</p>','open');
+html+='<h2>'+(i===6?'Recuperación':'Trabajo principal')+'</h2>';
+for(let [j,k] of [...list].entries()){
+let count=+sets[h][j];if(!count)continue;
+let [name,reps,rir,rest,tip]=ex[k];if(phase===0&&count>2)count=2;
+if(k==='w')reps=(i===6?[5,10,10,25]:[3,4,5,20])[h]+' min';
+let strength=!!rest&&i!==2,prev=days.find(s=>s<sel&&db[s]['log'+k]);
+html+='<section class=item><div class=row><div><b>'+name+'</b><br><span class=on>'+(rest?count+' × ':'')+reps+'</span><div class=sub>'+(rir?'RIR '+(phase===0?'4':rir)+' · ':'')+(rest?rest+' s de descanso':'Ritmo cómodo')+'</div></div><button aria-label="Marcar '+name+'" aria-pressed="'+!!r['ok'+k]+'" class="check '+(r['ok'+k]?'active':'')+'" onclick="mark(\'ok'+k+'\')">'+(r['ok'+k]?'✓':'○')+'</button></div>'+fold('Técnica y alternativa','<p>'+tip+'</p>')+(strength?field('log'+k,'Carga y repeticiones',prev?'Anterior · '+esc(db[prev]['log'+k]):'Ej. 12 kg · 10 / 9'):'')+'</section>'
+}
+if(n===30&&![2,6].includes(i))html+='<section>Termina con un paseo suave hasta completar los 30 minutos.</section>';
+html+='<p class=soft>El tiempo incluye preparación y recogida. Si falta tiempo, recorta series y conserva las pausas. Para si el dolor aumenta.</p>'+section('Registro rápido','<div class=row>'+field('time','Min reales','Auto',true)+field('energy','Energía /10','—',true)+'</div><div class=row>'+['Lumbar','Cadera','Hombro'].map((a,j)=>field('pain'+j,a+' /10','—',true)).join('')+'</div>'+field('notes','Notas y respuesta a las 24 h','Cómo te has encontrado')+'<button class=primary onclick="finish()">'+(r.done?'Actualizar':'Guardar')+' sesión</button>');
+}
+if(tab===1){
+html='<h1>Tu semana</h1>'+calendar+'<input type=date aria-label="Fecha" value="'+sel+'" onchange="day(this.value)">'+plan.map((p,j)=>'<button class="row panel" style="width:100%;text-align:left" onclick="day(\''+add(start,j)+'\')"><span><small>'+fmt(add(start,j))+'</small><br>'+p[0]+'</span>›</button>').join('')+section('Primer bloque',phases.map((p,j)=>'<div class=line><b class=on>Semana '+(j+1)+'</b> · '+add('2026-12-14',7*j)+'<br>'+p+'</div>').join('')+'<p>Al acabar el bloque, mantén los ejercicios que funcionan. Revisa la recuperación antes de sumar volumen.</p>')+fold('Día cero · 13 de diciembre','<p>2 min de marcha. Después, un minuto para cada movimiento, descansando lo que sobre. Haz 8 sentadillas, 8 flexiones en pared, 10 bisagras, 10 puentes, 5 dead bug por lado y 8 basculaciones. Termina con 2 min de marcha.</p>')
+}
+if(tab===2){
+let wd=days.filter(s=>s>=start&&s<=add(start,6));
+html='<h1>Registro</h1>'+calendar+section('Esta semana','<div class=row><div><b class=clock>'+wd.length+'</b><br>sesiones</div><div><b class=clock>'+wd.filter(s=>![2,6].includes(idx(s))&&[...plan[idx(s)][4]].some(k=>db[s]['ok'+k]||db[s]['log'+k])).length+'</b><br>con fuerza</div></div><p class=soft>Para contar fuerza, marca o anota al menos un ejercicio realizado. Registra las series reales aunque interrumpas la sesión.</p>')+section('Medidas · '+sel,'<div class=row>'+field('weight','Peso · kg','—',true)+field('waist','Cintura · cm','—',true)+'</div><small>Objetivo orientativo · 90 kg. Guardado automático.</small>')+'<h2>Historial</h2>';
+let hist=Object.keys(db).filter(s=>db[s].done||db[s].weight||db[s].waist).sort().reverse();
+html+=hist.map(s=>{let a=db[s],p=plan[idx(s)];return fold(s+' · '+(a.done?p[0]:'Medidas'),'<p>'+esc(a.time||'—')+' min · Energía '+esc(a.energy||'—')+'/10<br>Lumbar / cadera / hombro · '+[0,1,2].map(j=>esc(a['pain'+j]||'—')).join(' / ')+'<br>'+esc(a.weight||'—')+' kg · '+esc(a.waist||'—')+' cm</p>'+[...p[4]].filter(k=>a['ok'+k]||a['log'+k]).map(k=>'<p>'+ex[k][0]+' · '+esc(a['log'+k]||'✓')+'</p>').join('')+'<p>'+esc(a.notes)+'</p><div class=row><button onclick="day(\''+s+'\')">Editar</button><button onclick="erase(\''+s+'\')">Eliminar</button></div>')}).join('')||'<p class=soft>Aquí aparecerán tus sesiones y medidas.</p>';
+html+=section('Copia de seguridad','<p class=soft>Datos locales de este navegador. Exporta antes de cambiar de dispositivo, borrar datos o pasar a la pantalla de inicio. Guarda el archivo JSON en privado.</p><button class=primary onclick="backup()">Exportar copia</button><label>Restaurar una copia<input type=file accept=".json,application/json" onchange="restore(this)"></label>')
+}
+if(tab===3)html='<h1>Guía rápida</h1>'+section('Elige según tu día','<p>🔴 5 min · Mantener el hábito<br>🟠 10 min · Sesión reducida<br>🟢 15 min · Sesión habitual<br>🔵 30 min · Ampliación opcional</p><p>Puedes cambiar de duración en marcha. Conserva lo hecho, deja tiempo para recoger y no compenses los días perdidos. Si necesitas descanso, descansa.</p>')+fold('Esfuerzo y progresión','<p>RIR 3 significa que podrías hacer tres repeticiones más. Para si pierdes velocidad, recortas el recorrido o compensas con el cuerpo.</p><p>Primero controla el gesto y el recorrido cómodo. Sube repeticiones hasta el límite del rango. Si lo completas en todas las series dos sesiones seguidas, con margen y sin empeorar al día siguiente, añade el mínimo peso posible. Cambia una sola variable.</p>')+fold('Molestias y seguridad','<p>🟢 Leves, conocidas y estables. Sigue con prudencia.</p><p>🟠 Si aumentan o cambia la técnica, reduce recorrido o peso, sustituye o para. Revisa la respuesta a las 24 horas.</p><p>🔴 Dolor agudo, irradiado, pérdida de fuerza o sensibilidad. Interrumpe y solicita valoración sanitaria.</p><p class=notice>Urgencias ante cambios nuevos de control de esfínteres, pérdida de sensibilidad perineal o debilidad progresiva de piernas.</p><p>Evita empujes verticales y recorridos forzados. Consulta con fisioterapia si persisten las molestias.</p>','open')+fold('Pausa de trabajo · 90 s','<p>Cada 45–60 minutos sentado, si es posible, camina 45 segundos, levántate de la silla 5 veces, haz 5 movimientos de cadera y 8 retracciones escapulares.</p>')+fold('Material y revisión semanal','<p>Deja la barra larga para el rumano, la corta para el curl y las mancuernas para press, remo y sentadilla. Revisa cierres y estabilidad del banco. Ajusta la carga si es necesario.</p><p>El domingo revisa días activos, series de fuerza, molestias, facilidad para empezar, energía y tiempo real. Compara los pesos y repeticiones. Revisa la cintura cada cuatro semanas.</p>');
+$('app').innerHTML=html;tick()
+}
+function erase(s){if(confirm('¿Eliminar los datos del '+s+'?')){delete db[s];save();render()}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='PeterCoach-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function restore(input){try{let data=JSON.parse(await input.files[0].text());if(!data||typeof data!=='object'||Array.isArray(data)||!Object.entries(data).every(([s,a])=>/^\d{4}-\d\d-\d\d$/.test(s)&&date(dt(s))===s&&modes.includes(a.mode)&&Object.values(a).every(v=>['string','number','boolean'].includes(typeof v))))throw Error();if(confirm('¿Reemplazar el registro local por esta copia?')){db=data;if(save())toast('Copia restaurada');render()}}catch{toast('Copia no válida')}}
+render()
+</script></html>
